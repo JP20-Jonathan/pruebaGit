@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda</title>
+</head>
+<body>
+    <h1>Tienda</h1>
+    <ul id="lista"></ul>
+
+    <p id="total"></p>
+
+    <script src="app.js"></script>
+    <script>
+        const carrito = [
+            { ...productos[0], cantidad: 2 },
+            { ...productos[2], cantidad: 1 },
+        ];
+        const lista = document.getElementById("lista");
+        for (const p of productos) {
+            lista.innerHTML += `<li>${p.nombre}</li>`;
+        }
+        document.getElementById("total").textContent = "Total: " + formatearPrecio(calcularTotal(carrito));
+    </script>
+</body>
+</html>
